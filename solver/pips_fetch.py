@@ -44,7 +44,7 @@ def get_pips_puzzle(
 def save_pips_puzzle(puzzle: dict[str, Any], path: str) -> None:
     fixture_path = Path(path)
     fixture_path.parent.mkdir(parents=True, exist_ok=True)
-    fixture_path.write_text(json.dumps(puzzle, indent=2) + "/n", encoding="utf-8")
+    fixture_path.write_text(json.dumps(puzzle, indent=2) + "\n", encoding="utf-8")
 
 # load puzzle
 def load_pips_puzzle(path: str | Path) -> dict[str, Any]:
