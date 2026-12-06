@@ -15,6 +15,7 @@ class Domino:
 # dataclass for regions (shaded ares of puzzle with one rule)
 @dataclass(frozen=True)
 class Region:
+    id: int
     cells: frozenset[Cell]
     constraint_type: str
     target: int | None = None

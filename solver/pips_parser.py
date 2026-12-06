@@ -5,8 +5,8 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from pips_fetch import load_pips_puzzle
-from puzzle_types import Cell, Domino, Puzzle, Region
+from solver.pips_fetch import load_pips_puzzle
+from solver.puzzle_types import Cell, Domino, Puzzle, Region
 
 _Constraints = {"sum", "less", "greater", "equals", "unequals", "empty"}
 _PIP_MIN = 0

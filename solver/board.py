@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from puzzle_types import Cell, Puzzle
+from solver.puzzle_types import Cell, Puzzle
 
 # offsets for each direction from a cell (up, down, left, right)
 _DIRECTIONS = ((-1, 0), (1, 0), (0, -1), (0, 1))
