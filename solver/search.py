@@ -46,7 +46,7 @@ class Search:
                 return False
         return True
 
-    # CONSTRAINT: placement must represent a valid domino
+    # fill both cells, mark domino used
     def place(self, placement: Placement) -> None:
         for cell, end in ((placement.cell1, placement.pip1), (placement.cell2, placement.pip2)):
             self.grid[cell] = end
@@ -55,6 +55,7 @@ class Search:
         self.used.add(placement.domino_id)
         self.solution.append(placement)
 
+    # remove placed domino
     def remove(self, placement: Placement) -> None:
         for cell in (placement.cell2, placement.cell1):
             del self.grid[cell]
@@ -87,7 +88,7 @@ class Search:
         return best_cell, best_options or []
 
     def backtrack(self) -> bool:
-        if len(self.grid) == len(self.board.cells): # CONSTRAINT: each cell gets only one value
+        if len(self.grid) == len(self.board.cells): # is every cell is covered
             return True
 
         cell, options = self.choose_cell()

@@ -40,8 +40,15 @@ def build_board(puzzle: Puzzle) -> Board:
     edges = tuple(sorted(edge_list))
 
     # compute grid dimensions for display, rows x cols is height x width
-    rows = max(row for row, _ in cells) + 1
-    cols = max(col for _, col in cells) + 1
+    max_row = 0
+    max_col = 0
+    for row, col in cells:
+        if row > max_row:
+            max_row = row
+        if col > max_col:
+            max_col = col
+    rows = max_row + 1
+    cols = max_col + 1
 
     board = Board(cells, neighbors, edges, rows, cols)
     # TODO board validation

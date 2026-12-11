@@ -1,6 +1,5 @@
 import argparse
 import sys
-import time
 
 from solver.board import build_board
 from solver.display import display_board

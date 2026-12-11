@@ -72,7 +72,7 @@ def region_valid(region: Region, grid: dict[Cell, int]) -> bool:
         return True
     if constraint == 'equals':
         return len(set(ends)) == 1
-    if constraint == 'unequals':
+    if constraint == 'unequal':
         return len(set(ends)) == len(ends)
     if target is None:
         return False

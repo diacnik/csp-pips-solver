@@ -49,7 +49,7 @@ def region_allows(region: Region, pips: list[int]) -> bool:
         case 'less': return low < region.target
         case 'greater': return high > region.target
         case 'equals': return len(set(pips)) == 1
-        case 'unequals': return len(set(pips)) == len(pips) # remove duplicates, check length equality
+        case 'unequal': return len(set(pips)) == len(pips) # remove duplicates, check length equality
         case 'empty': return True
 
     raise ValueError(f'unknown constraint: {region.constraint_type}')

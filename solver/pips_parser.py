@@ -8,10 +8,6 @@ from typing import Any
 from solver.pips_fetch import load_pips_puzzle
 from solver.puzzle_types import Cell, Domino, Puzzle, Region
 
-_Constraints = {"sum", "less", "greater", "equals", "unequals", "empty"}
-_PIP_MIN = 0
-_PIP_MAX = 6
-
 # load and parse puzzle from saved Pips puzzle
 # easy difficulty is hardcoded
 def parse_pips_puzzle(path: str | Path) -> Puzzle:
@@ -51,7 +47,10 @@ def parse_regions(raw_regions: Any) -> tuple[list[Region], dict[Cell, Region]]:
         raw_indices = raw_region["indices"]
         constraint_type = raw_region["type"]
 
-        cells = frozenset(parse_cell(raw_cell) for raw_cell in raw_indices)
+        cell_list: list[Cell] = []
+        for raw_cell in raw_indices:
+            cell_list.append(parse_cell(raw_cell))
+        cells = frozenset(cell_list)
         target = raw_region.get("target")
 
         region = Region(region_id, cells, constraint_type, target)
