@@ -7,6 +7,13 @@ from solver.pips_parser import parse_pips_puzzle
 from solver.search import Search
 from solver.verify import verify
 
+# Constraint Satisfaction Solver for Pips
+# VARIABLES: every playable cell
+# VALUES: placements
+# DOMAINS: placements covering each cell
+# CONSTRAINTS: region rules (sum, equal, etc), single use dominoes, each cell gets one domino
+# METHOD: dfs backtracking with MRV
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('fixture')

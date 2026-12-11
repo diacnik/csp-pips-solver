@@ -4,6 +4,8 @@ from solver.board import Board
 from solver.puzzle_types import Puzzle, Placement, Region, Cell
 
 # returns list of allowed domino placements
+# DOMAINS: builds every candidate value, then removes values that break
+# a constraint on their own
 def generate_placements(puzzle: Puzzle, board: Board) -> list[Placement]:
     placements = []
     for domino in puzzle.dominoes:
@@ -55,6 +57,7 @@ def region_allows(region: Region, pips: list[int]) -> bool:
     raise ValueError(f'unknown constraint: {region.constraint_type}')
 
 # lookup from each cell to every placement that covers it
+# DOMAINS: each variable's domain is the list of placements covering that cell
 def index_by_cell(placements: list[Placement]) -> dict[Cell, list[Placement]]:
     index: dict[Cell, list[Placement]] = {}
     for placement in placements:

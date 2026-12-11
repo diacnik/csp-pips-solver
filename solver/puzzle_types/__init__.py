@@ -13,6 +13,7 @@ class Domino:
     pip2: int
 
 # dataclass for regions (shaded ares of puzzle with one rule)
+# CONSTRAINT: each region places a constraint (sum, equal, etc) on its cells
 @dataclass(frozen=True)
 class Region:
     id: int
@@ -29,6 +30,7 @@ class Puzzle:
     cell_to_region: dict[Cell, Region]
 
 # dataclass for a possible placement of a domino
+# VALUE: placement is the value assigned to a cell variable (pairs)
 @dataclass(frozen=True)
 class Placement:
     domino_id: int

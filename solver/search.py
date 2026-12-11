@@ -27,6 +27,7 @@ class Search:
 
     # is a placement even possible given state of board
     def is_valid(self, placement: Placement) -> bool:
+        # CONSTRAINT: each cell covered by only one domino
         if placement.cell1 in self.grid or placement.cell2 in self.grid: # either cell already covered
             return False
         if placement.domino_id in self.used: # CONSTRAINT: each domino used only once
@@ -63,6 +64,7 @@ class Search:
         self.used.remove(placement.domino_id)
         self.solution.pop()
 
+    # DOMAINS: current domain of a cell
     def valid_options(self, cell: Cell) -> list[Placement]:
         options: list[Placement] = []
         for placement in self.index.get(cell, []):
