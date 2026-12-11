@@ -54,7 +54,7 @@ def parse_regions(raw_regions: Any) -> tuple[list[Region], dict[Cell, Region]]:
         cells = frozenset(parse_cell(raw_cell) for raw_cell in raw_indices)
         target = raw_region.get("target")
 
-        region = Region(cells, constraint_type, target)
+        region = Region(region_id, cells, constraint_type, target)
         regions.append(region)
         for cell in cells:
             cell_to_region[cell] = region

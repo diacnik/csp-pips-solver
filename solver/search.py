@@ -5,10 +5,9 @@ from solver.puzzle_types import Placement, Puzzle, Cell, Region
 
 # dfs backtracking search
 class Search:
-    def __init__(self, puzzle: Puzzle, board: Board, *, skip_duplicates: bool = True) -> None:
+    def __init__(self, puzzle: Puzzle, board: Board):
         self.puzzle = puzzle
         self.board = board
-        self.skip_duplicates = skip_duplicates
 
         # get placement candidates and add to lookup index
         self.placements = generate_placements(puzzle, board)
@@ -99,11 +98,10 @@ class Search:
         # try only one of them
         seen: set[tuple[Cell, Cell, int, int]] = set()
         for placement in options:
-            if self.skip_duplicates:
-                key = (placement.cell1, placement.cell2, placement.pip1, placement.pip2)
-                if key in seen:
-                    continue
-                seen.add(key)
+            key = (placement.cell1, placement.cell2, placement.pip1, placement.pip2)
+            if key in seen:
+                continue
+            seen.add(key)
 
             self.nodes += 1
             self.place(placement)
@@ -113,8 +111,8 @@ class Search:
         return False
 
 # entry point
-def solve(puzzle: Puzzle, board: Board, *, skip_duplicates: bool = True) -> list[Placement] | None:
-    search = Search(puzzle, board, skip_duplicates=skip_duplicates)
+def solve(puzzle: Puzzle, board: Board) -> list[Placement] | None:
+    search = Search(puzzle, board)
     if search.backtrack():
         return list(search.solution)
     return None

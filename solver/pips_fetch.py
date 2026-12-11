@@ -42,19 +42,19 @@ def get_pips_puzzle(
 
 # save the puzzle as json
 def save_pips_puzzle(puzzle: dict[str, Any], path: str) -> None:
-    fixture_path = Path(path)
-    fixture_path.parent.mkdir(parents=True, exist_ok=True)
-    fixture_path.write_text(json.dumps(puzzle, indent=2) + "\n", encoding="utf-8")
+    puzzle_path = Path(path)
+    puzzle_path.parent.mkdir(parents=True, exist_ok=True)
+    puzzle_path.write_text(json.dumps(puzzle, indent=2) + "\n", encoding="utf-8")
 
 # load puzzle
 def load_pips_puzzle(path: str | Path) -> dict[str, Any]:
-    fixture_path = Path(path)
+    puzzle_path = Path(path)
     try:
-        puzzle = json.loads(fixture_path.read_text(encoding="utf-8"))
+        puzzle = json.loads(puzzle_path.read_text(encoding="utf-8"))
     except FileNotFoundError as error:
-        raise FileNotFoundError(f"Pips puzzle fixture does not exist: {fixture_path}") from error
+        raise FileNotFoundError(f"Saved Pips puzzle does not exist: {puzzle_path}") from error
     except json.JSONDecodeError as error:
-        raise ValueError(f"Pips fixture must contain a JSON object: {fixture_path}") from error
+        raise ValueError(f"Pips puzzle must contain a JSON object: {puzzle_path}") from error
 
     return puzzle
 
