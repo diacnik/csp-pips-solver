@@ -20,9 +20,9 @@ class Search:
         # search state
         self.grid: dict[Cell, int] = {} # cell, pips
         self.used: set[int] = set() # ids of placed dominoes
-        self.region_pips: dict[Region, list[int]] = {
-            region: [] for region in puzzle.regions
-        }
+        self.region_pips = {}
+        for region in puzzle.regions:
+            self.region_pips[region] = []
         self.solution: list[Placement] = [] # placements in order
         self.nodes = 0 # placement attempts
 
@@ -30,7 +30,7 @@ class Search:
     def is_valid(self, placement: Placement) -> bool:
         if placement.cell1 in self.grid or placement.cell2 in self.grid: # either cell already covered
             return False
-        if placement.domino_id in self.used: # domino already used
+        if placement.domino_id in self.used: # CONSTRAINT: each domino used only once
             return False
 
         # group domino halves by region
@@ -47,6 +47,7 @@ class Search:
                 return False
         return True
 
+    # CONSTRAINT: placement must represent a valid domino
     def place(self, placement: Placement) -> None:
         for cell, end in ((placement.cell1, placement.pip1), (placement.cell2, placement.pip2)):
             self.grid[cell] = end
@@ -63,7 +64,11 @@ class Search:
         self.solution.pop()
 
     def valid_options(self, cell: Cell) -> list[Placement]:
-        return [p for p in self.index.get(cell, []) if self.is_valid(p)]
+        options: list[Placement] = []
+        for placement in self.index.get(cell, []):
+            if self.is_valid(placement):
+                options.append(placement)
+        return options
 
     # mrv
     def choose_cell(self) -> tuple[Cell | None, list[Placement]]:
@@ -83,7 +88,7 @@ class Search:
         return best_cell, best_options or []
 
     def backtrack(self) -> bool:
-        if len(self.grid) == len(self.board.cells):
+        if len(self.grid) == len(self.board.cells): # CONSTRAINT: each cell gets only one value
             return True
 
         cell, options = self.choose_cell()

@@ -41,6 +41,7 @@ def region_allows(region: Region, pips: list[int]) -> bool:
     low = sum(pips) # minimum total for region
     high = low + 6 * rest # maximum total for region
 
+    # CONSTRAINTS: rules for each region in puzzle
     # region's final sum will be between low and high
     # checks if a final sum is available that satisfies the constraint
     match region.constraint_type:

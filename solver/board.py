@@ -6,6 +6,7 @@ _DIRECTIONS = ((-1, 0), (1, 0), (0, -1), (0, 1))
 
 @dataclass(frozen=True)
 class Board:
+    # VARIABLES: every playable cell in the puzzle
     cells: frozenset[Cell] # playable cell (place for half a domino) on board, set for lookups
     # computed from cells
     neighbors: dict[Cell, tuple[Cell, ...]] # map cells to adjacent cells on board
